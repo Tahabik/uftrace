@@ -235,27 +235,29 @@ static void add_arg_spec(struct list_head *arg_list, struct uftrace_arg_spec *ar
 			oarg->type = arg->type;
 			oarg->reg_idx = arg->reg_idx;
 			oarg->struct_reg_cnt = arg->struct_reg_cnt;
-
+			oarg->resolved_struct = arg->resolved_struct; 
+			oarg->is_ptr = arg->is_ptr; 
 			if (arg->type_name)
 				oarg->type_name = xstrdup(arg->type_name);
 
 			if (arg->struct_reg_cnt) {
 				memcpy(oarg->struct_regs, arg->struct_regs,
 				       sizeof(arg->struct_regs));
+				}
 			}
 		}
-	}
-	else {
-		narg = xmalloc(sizeof(*narg));
-		narg->idx = arg->idx;
-		narg->fmt = arg->fmt;
-		narg->size = arg->size;
-		narg->exact = exact_match;
-		narg->type = arg->type;
-		narg->reg_idx = arg->reg_idx;
-		narg->struct_reg_cnt = arg->struct_reg_cnt;
-
-		if (arg->type_name)
+		else {
+			narg = xmalloc(sizeof(*narg));
+			narg->idx = arg->idx;
+			narg->fmt = arg->fmt;
+			narg->size = arg->size;
+			narg->exact = exact_match;
+			narg->type = arg->type;
+			narg->reg_idx = arg->reg_idx;
+			narg->struct_reg_cnt = arg->struct_reg_cnt;
+			narg->resolved_struct = arg->resolved_struct; 
+			narg->is_ptr = arg->is_ptr; 
+			if (arg->type_name)
 			narg->type_name = xstrdup(arg->type_name);
 		else
 			narg->type_name = NULL;

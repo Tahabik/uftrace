@@ -149,7 +149,22 @@ struct uftrace_arg_spec *parse_argspec(char *str, struct uftrace_filter_setting 
 		arg->struct_reg_cnt = 0;
 
 		if (*suffix == ':') {
+			char *ref;
 			arg->type_name = xstrdup(&suffix[1]);
+			// Detect pointer-to-struct case (pass-by-ref)
+			ref = strstr(arg->type_name, "/&");
+			if (ref) {
+				char *addr_str = ref + 2; // skip "/&"
+				unsigned long long addr;
+				*ref = '\0'; // Strip "/&" from type_name
+				// Extract and store the address
+				addr = strtoull(addr_str, NULL, 0);
+				arg->resolved_struct = (struct resolved_struct_type *) (uintptr_t) addr;
+				arg->type = ARG_TYPE_REG;
+				arg->size = sizeof(void *);
+				arg->is_ptr = 1;	
+			}
+			// Remove trailing register marker
 			p = strchr(arg->type_name, '%');
 			if (p)
 				*p = '\0';

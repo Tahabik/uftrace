@@ -1311,7 +1311,8 @@ static int read_task_arg(struct uftrace_task_reader *task, struct uftrace_arg_sp
 	if (spec->size == 0)
 		return 0;
 
-	if (spec->fmt == ARG_FMT_STR || spec->fmt == ARG_FMT_STD_STRING) {
+	if (spec->fmt == ARG_FMT_STR || spec->fmt == ARG_FMT_STD_STRING ||
+	    (spec->fmt == ARG_FMT_STRUCT && spec->is_ptr)) {
 		args->data = xrealloc(args->data, args->len + 2);
 
 		if (fread(args->data + args->len, 2, 1, fp) != 1) {
